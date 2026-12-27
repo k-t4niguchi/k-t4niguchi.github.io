@@ -1,72 +1,326 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sakura Pixel</title>
+    <title>Sakura Pixel | Androidアプリ紹介</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #000; color: #fff; text-align: center; font-family: sans-serif; padding-top: 50px; }
-        h1 { color: #ff69b4; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,105,180,0.5); }
-        
-        .app-container { margin: 40px auto; max-width: 600px; }
-        .chara { font-size: 1.4em; margin-bottom: 5px; font-weight: bold; }
-        
-        /* リンクボタンのスタイル */
-        .play-link {
-            display: inline-block;
-            color: #ff69b4;
-            text-decoration: none;
-            border: 1px solid #ff69b4;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            transition: 0.3s;
-            margin-bottom: 30px;
-        }
-        .play-link:hover {
-            background-color: #ff69b4;
-            color: #fff;
+        :root {
+            --bg-color: #f8f9fb;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --sakura: #f472b6;
+            --sakura-soft: #fdf2f8;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 24px -4px rgba(244, 114, 182, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
         }
 
-        .footer { font-size: 0.8em; color: #666; margin-top: 50px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #3b1d36 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 68px 20px 60px;
+            border-bottom: 3px solid var(--sakura);
+        }
+
+        .dev-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sakura);
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* メインコンテンツ */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 20px 64px;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* アプリカード */
+        .app-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: #fbcfe8;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* アイコン枠（画像に差し替える場合は <img> を入れてください） */
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: var(--sakura-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .app-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            margin-bottom: 6px;
+        }
+
+        .badge-puzzle { background: #fce7f3; color: #be185d; }
+        .badge-action { background: #ffedd5; color: #c2410c; }
+        .badge-study  { background: #dbeafe; color: #1d4ed8; }
+        .badge-brain  { background: #dcfce7; color: #15803d; }
+
+        .chara {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .app-desc {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        /* Google Play ボタン */
+        .play-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            align-self: flex-start;
+        }
+
+        .play-link:hover {
+            background-color: #1f2937;
+            transform: scale(1.02);
+        }
+
+        .play-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .play-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+            text-align: left;
+        }
+
+        .play-text span {
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+        }
+
+        .play-text strong {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            border-top: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .app-card {
+                padding: 22px;
+            }
+            .play-link {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>Sakura Pixel</h1>
 
-    <div class="app-container">
-        <p class="chara">美少女×ブロック消し（さめがめ） GIRLS PALETTE</p>
-        <a href="https://play.google.com/store/apps/details?id=com.kiminy.girlspalette" class="play-link" target="_blank">
-            GET IT ON Google Play
-        </a>
+    <header>
+        <span class="dev-label">Android App Developer</span>
+        <h1>Sakura Pixel</h1>
+        <p>Sakura Pixel が開発・公開しているAndroidアプリの一覧です。Google Playからダウンロードできます。</p>
+    </header>
 
-        <p class="chara">社畜ジャンプ！上にのぼれサラリーマン</p>
-        <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.workhardjump" class="play-link" target="_blank">
-            GET IT ON Google Play
-        </a>
+    <main>
+        <div class="app-container">
 
-        <p class="chara">【2027年最新シラバス対応】生成AIパスポート 問題集</p>
-        <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.aipassport" class="play-link" target="_blank">
-            GET IT ON Google Play
-        </a>
+            <!-- アプリ1 -->
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">🎨</div>
+                    <div>
+                        <span class="app-badge badge-puzzle">パズル</span>
+                        <p class="chara">美少女×ブロック消し（さめがめ） GIRLS PALETTE</p>
+                    </div>
+                </div>
+                <p class="app-desc">同じ色のブロックを消していく爽快な「さめがめ」パズルゲーム。クリアしてイラストを集めよう！</p>
+                <a href="https://play.google.com/store/apps/details?id=com.kiminy.girlspalette" class="play-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.326V3.14c0-.51.22-.995.609-1.326zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                    <div class="play-text">
+                        <span>GET IT ON</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </article>
 
-        <p class="chara">間違い探し - 世界を旅する脳トレ</p>
-        <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.findit" class="play-link" target="_blank">
-            GET IT ON Google Play
-        </a>
-        
-        <p class="chara">ITパスポート学習 懐かしのRPGの世界観で学ぼう</p>
-        <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.itpassportquest.app" class="play-link" target="_blank">
-            GET IT ON Google Play
-        </a>
-    </div>
+            <!-- アプリ2 -->
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">💼</div>
+                    <div>
+                        <span class="app-badge badge-action">アクション</span>
+                        <p class="chara">社畜ジャンプ！上にのぼれサラリーマン</p>
+                    </div>
+                </div>
+                <p class="app-desc">サラリーマンがひたすら上を目指すシンプルなジャンプアクション！スキマ時間にサクッと遊べます。</p>
+                <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.workhardjump" class="play-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.326V3.14c0-.51.22-.995.609-1.326zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                    <div class="play-text">
+                        <span>GET IT ON</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </article>
 
-    <p>Google Play にて絶賛配信中！</p>
-    
-    <hr style="width: 50%; border: 0.5px solid #333; margin: 30px auto;">
-    
-    <div class="footer">
-        &copy; 2026 Sakura Pixel
-    </div>
+            <!-- アプリ3 -->
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">🤖</div>
+                    <div>
+                        <span class="app-badge badge-study">学習・資格</span>
+                        <p class="chara">【2027年最新シラバス対応】生成AIパスポート 問題集</p>
+                    </div>
+                </div>
+                <p class="app-desc">生成AIパスポート試験の対策問題集アプリ。2027年最新シラバスに対応し、効率よく合格を目指せます。</p>
+                <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.aipassport" class="play-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.326V3.14c0-.51.22-.995.609-1.326zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                    <div class="play-text">
+                        <span>GET IT ON</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </article>
+
+            <!-- アプリ4 -->
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">🌍</div>
+                    <div>
+                        <span class="app-badge badge-brain">脳トレ</span>
+                        <p class="chara">間違い探し - 世界を旅する脳トレ</p>
+                    </div>
+                </div>
+                <p class="app-desc">世界各地の風景を楽しみながら遊べる間違い探しゲーム。リラックスしつつ観察力と脳を鍛えられます。</p>
+                <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.findit" class="play-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.326V3.14c0-.51.22-.995.609-1.326zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                    <div class="play-text">
+                        <span>GET IT ON</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sakura Pixel. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>
