@@ -65,7 +65,7 @@
         header p {
             color: #cbd5e1;
             font-size: 0.95rem;
-            max-width: 640px;
+            max-width: 780px;
             margin: 0 auto;
         }
 
@@ -73,15 +73,16 @@
         main {
             flex: 1;
             width: 100%;
-            max-width: 1020px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 48px 20px 64px;
         }
 
+        /* PCは2列固定 */
         .app-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
         }
 
         /* アプリカード */
@@ -145,7 +146,7 @@
         .badge-brain  { background: #dcfce7; color: #15803d; }
 
         .chara {
-            font-size: 1.02rem;
+            font-size: 1.05rem;
             font-weight: 700;
             line-height: 1.4;
             color: var(--text-main);
@@ -187,7 +188,12 @@
             background-color: #ffffff;
         }
 
-        @media (max-width: 600px) {
+        /* スマホ・狭い画面では1列に */
+        @media (max-width: 720px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
             header h1 {
                 font-size: 1.8rem;
             }
@@ -272,22 +278,4 @@
                         <img src="images/findit.png" alt="間違い探し - 世界を旅する脳トレ アイコン">
                     </div>
                     <div>
-                        <span class="app-badge badge-brain">脳トレ</span>
-                        <p class="chara">間違い探し - 世界を旅する脳トレ</p>
-                    </div>
-                </div>
-                <p class="app-desc">世界各地の風景を楽しみながら遊べる間違い探しゲーム。リラックスしつつ観察力と脳を鍛えられます。</p>
-                <a href="https://play.google.com/store/apps/details?id=com.sakurapixel.findit" class="play-link" target="_blank" rel="noopener noreferrer">
-                    <img src="images/GooglePlay.png" alt="GET IT ON Google Play">
-                </a>
-            </article>
-
-        </div>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Sakura Pixel. All rights reserved.</p>
-    </footer>
-
-</body>
-</html>
+                        <span class="app-
